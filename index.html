@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Engine Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="main-menu" class="menu-overlay">
+        <div class="menu-content">
+            <h1>Chess Engine <span class="badge">Pro</span></h1>
+            <p class="subtitle">Object-Oriented JavaScript Engine</p>
+            
+            <div class="menu-buttons">
+                <button id="btn-pvp" class="btn-primary">
+                    <i class="fas fa-user-friends"></i> 1 vs 1 (Local)
+                </button>
+                <button id="btn-pvc" class="btn-primary">
+                    <i class="fas fa-robot"></i> 1 vs Bot (AI)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-container" class="game-container hidden">
+        <header>
+            <div class="header-left">
+                <button id="btn-back-menu" class="btn-small"><i class="fas fa-arrow-left"></i> Menu</button>
+            </div>
+            <div class="header-center">
+                <p id="status">Turn: <span id="turn-indicator">White</span></p>
+            </div>
+            <div class="header-right">
+                <button id="btn-reset" class="btn-small"><i class="fas fa-redo"></i> Reset</button>
+            </div>
+        </header>
+        
+        <div class="board-wrapper">
+            <div id="chessboard"></div>
+            
+            <div id="game-over-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h2 id="winner-text">Game Over</h2>
+                    <div class="modal-buttons">
+                        <button id="btn-play-again" class="btn-primary">Play Again</button>
+                        <button id="btn-modal-menu" class="btn-secondary">Menu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
