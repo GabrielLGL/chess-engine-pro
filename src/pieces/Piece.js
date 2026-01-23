@@ -7,6 +7,7 @@ const SYMBOLS = {
  * Abstract base class for chess pieces.
  */
 export class Piece {
+    // Initialise une pièce
     constructor(color, type) {
         if (this.constructor === Piece) {
             throw new Error("Abstract class Piece cannot be instantiated");
@@ -16,10 +17,12 @@ export class Piece {
         this.hasMoved = false;
     }
 
+    // Retourne le symbole de la pièce
     getSymbol() {
         return SYMBOLS[this.color][this.type];
     }
 
+    // Vérifie si le mouvement est valide (à implémenter dans les sous-classes)
     isValidMove(start, end, board) {
         return false;
     }

@@ -2,6 +2,7 @@ import { Board } from './core/Board.js';
 import { Queen } from './pieces/Queen.js';
 
 class Game {
+    // Initialise le jeu
     constructor(mode = 'pvp') {
         this.board = new Board();
         this.turn = 'white';
@@ -23,10 +24,12 @@ class Game {
         this.updateStatus();
     }
 
+    // Nettoie les ressources du jeu
     destroy() {
         if (this.botTimeout) clearTimeout(this.botTimeout);
     }
 
+    // Gère le clic sur une case du plateau
     handleSquareClick(x, y) {
         if (this.gameOver || (this.mode === 'pvc' && this.turn === 'black')) return;
         
@@ -60,6 +63,7 @@ class Game {
         }
     }
 
+    // Exécute un mouvement de pièce
     executeMove(start, end) {
         const piece = this.board.getPieceAt(start.x, start.y);
         
@@ -84,6 +88,7 @@ class Game {
         this.render();
     }
 
+    // Change de tour de jeu
     switchTurn() {
         this.turn = this.turn === 'white' ? 'black' : 'white';
         
@@ -108,6 +113,7 @@ class Game {
         }
     }
 
+    // Termine le jeu avec un message
     endGame(message) {
         this.gameOver = true;
         this.statusText.textContent = "Game Over";
@@ -115,6 +121,7 @@ class Game {
         if (this.modal) this.modal.classList.remove('hidden');
     }
 
+    // Vérifie l'état du jeu (échec, mat, pat)
     checkGameState() {
         const kingPos = this.board.findKing(this.turn);
         const isCheck = this.board.isSquareUnderAttack(kingPos.x, kingPos.y, this.turn);
@@ -126,6 +133,7 @@ class Game {
         return 'normal';
     }
 
+    // Joue un coup aléatoire pour le bot
     playBotMove() {
         if (this.gameOver) return;
         const moves = this.getAllLegalMoves('black');
@@ -141,6 +149,7 @@ class Game {
         }
     }
 
+    // Obtient tous les mouvements légaux pour une couleur
     getAllLegalMoves(color) {
         const moves = [];
         for (let y = 0; y < 8; y++) {
@@ -155,6 +164,7 @@ class Game {
         return moves;
     }
 
+    // Obtient les mouvements sûrs pour une pièce
     getSafeMoves(startX, startY) {
         const moves = [];
         const piece = this.board.getPieceAt(startX, startY);
@@ -181,6 +191,7 @@ class Game {
         return moves;
     }
 
+    // Vérifie si le roque est valide
     isCastlingValid(startX, startY, endX, board) {
         const direction = Math.sign(endX - startX);
         const color = board.getPieceAt(startX, startY).color;
@@ -190,11 +201,13 @@ class Game {
         return true;
     }
 
+    // Obtient le symbole Unicode de la pièce
     getPieceSymbol(piece) {
         const symbols = { white: { king: '♔', queen: '♕', rook: '♖', bishop: '♗', knight: '♘', pawn: '♙' }, black: { king: '♚', queen: '♛', rook: '♜', bishop: '♝', knight: '♞', pawn: '♟' } };
         return symbols[piece.color][piece.type];
     }
 
+    // Rend l'interface du plateau
     render() {
         this.uiBoard.innerHTML = '';
         for (let y = 0; y < 8; y++) {
@@ -252,6 +265,7 @@ class Game {
 }
 
 // LOGIQUE GLOBALE
+// Gère le menu principal et les événements
 document.addEventListener('DOMContentLoaded', () => {
     const menu = document.getElementById('main-menu');
     const gameContainer = document.getElementById('game-container');

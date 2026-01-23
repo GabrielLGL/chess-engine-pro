@@ -1,8 +1,10 @@
 import { Piece } from './Piece.js';
 
 export class Pawn extends Piece {
+    // Initialise un pion
     constructor(color) { super(color, 'pawn'); }
 
+    // Vérifie si le mouvement du pion est valide
     isValidMove(start, end, board) {
         const direction = this.color === 'white' ? -1 : 1; // Blanc monte, Noir descend
         const startRow = this.color === 'white' ? 6 : 1;

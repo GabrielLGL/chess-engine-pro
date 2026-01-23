@@ -1,8 +1,10 @@
 import { Piece } from './Piece.js';
 
 export class King extends Piece {
+    // Initialise un roi
     constructor(color) { super(color, 'king'); }
     
+    // Vérifie si le mouvement du roi est valide
     isValidMove(start, end, board) {
         const dx = Math.abs(start.x - end.x);
         const dy = Math.abs(start.y - end.y);

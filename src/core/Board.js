@@ -6,11 +6,13 @@ import { King } from '../pieces/King.js';
 import { Pawn } from '../pieces/Pawn.js';
 
 export class Board {
+    // Initialise le plateau d'échecs
     constructor() {
         this.grid = []; 
         this.reset();
     }
 
+    // Réinitialise le plateau avec les pièces en position de départ
     reset() {
         this.grid = Array(8).fill(null).map(() => Array(8).fill(null));
         const initRow = (row, color) => {
@@ -27,11 +29,13 @@ export class Board {
         }
     }
 
+    // Retourne la pièce à la position donnée
     getPieceAt(x, y) {
         if (x < 0 || x > 7 || y < 0 || y > 7) return null;
         return this.grid[y][x];
     }
 
+    // Déplace une pièce d'une position à une autre
     movePiece(start, end) {
         const p = this.getPieceAt(start.x, start.y);
         this.grid[end.y][end.x] = p;
@@ -52,6 +56,7 @@ export class Board {
         return newBoard;
     }
 
+    // Vérifie si le chemin entre deux positions est dégagé
     isPathClear(start, end) {
         const dx = Math.sign(end.x - start.x);
         const dy = Math.sign(end.y - start.y);
